@@ -23,18 +23,20 @@ jobs:
     - name: Install dependencies
       run: |
         python -m pip install --upgrade pip
-        pip install requests beautifulsoup4 lxml playwright
+        pip install requests beautifulsoup4 lxml
     - name: Run parser script
       env:
         TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
         TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        TELEGRAM_CHAT_ID_DESIGN: ${{ secrets.TELEGRAM_CHAT_ID_DESIGN }}
         GOOGLE_ALERTS_RSS_URL: ${{ secrets.GOOGLE_ALERTS_RSS_URL }}
+        GOOGLE_ALERTS_RSS_URL_DESIGN: ${{ secrets.GOOGLE_ALERTS_RSS_URL_DESIGN }}
       run: python parser.py
     - name: Commit and push changes
       run: |
         git config --global user.name 'GitHub Actions Bot'
         git config --global user.email 'actions@github.com'
-        git add sent_jobs.txt || echo "No file to add"
+        git add sent_jobs*.txt || echo "No file to add"
         git commit -m "Update sent jobs list" || echo "No changes to commit"
         git pull --rebase
         git push
